@@ -15,6 +15,10 @@ dialog h2{padding-right:23px}
 @media(max-width:800px){dialog{padding:18px 22px}dialog h2{margin:6px 0 16px;font-size:27px}dialog input,dialog select{margin:5px 0 10px;padding:11px}#sum{margin:8px 0}dialog small{margin-top:5px}#backTop{right:10px;bottom:calc(66px + env(safe-area-inset-bottom))}footer{padding-bottom:115px}}
 footer .rating{display:flex;width:fit-content;max-width:100%;margin:16px 0 6px;gap:8px;align-items:center;flex-wrap:wrap;color:white;text-decoration:none}
 .rating strong{font-size:22px}.rating span{display:flex;color:var(--y)}.rating u{font-size:14px;text-decoration-color:#ffffff60;text-underline-offset:4px}.rating:hover u{color:var(--y)}
+#sveden .files{display:grid;gap:6px;margin:0 0 20px}
+#sveden .files a{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;color:var(--ink);background:#fff;border:1px solid #e6e5df;border-radius:12px;font-size:16px;line-height:1.4;text-decoration:none;overflow-wrap:anywhere}
+#sveden .files a:hover,#sveden .files a:focus-visible{border-color:var(--y);background:#fffbe6}
+#sveden .files small{background:var(--y);padding:4px 8px;border-radius:7px;font-size:12px;font-weight:700;flex:none}
 </style><link rel="stylesheet" href="style.css">
 <header class="wrap"><a class="logo" href="#"><svg viewBox="0 0 48 52"><path d="M22 1H47L27 20H44L4 51L18 28H1Z"/></svg>МОЛНИЯ</a><nav id="nav"><a href="#prices">Цены</a><a href="#school">О школе</a><a href="#fleet">Автопарк</a><a href="#practice">Практика</a><a href="#schedule">Расписание</a><a href="#test">Тест ПДД</a><a href="#reviews">Отзывы</a><a href="#contacts">Контакты</a></nav><div class="row"><a class="phone" href="tel:+79257447000">+7 925 744-70-00</a><button onclick="enrol()">Записаться</button></div><button id="menu" aria-controls="nav" aria-expanded="false" aria-label="Меню">☰</button></header>
 <main><div class="wrap cover">
@@ -38,6 +42,18 @@ footer .rating{display:flex;width:fit-content;max-width:100%;margin:16px 0 6px;g
 <p>Автомотошкола «Молния»<br>Учебный класс — Москва, ул. Мусоргского, 1Б, ТЦ «Мусоргский», 2 этаж.</p>
 <p>Пн–пт с 12:00 до 19:00<br>Сб–вс с 12:00 до 17:00</p>
 <p><a href="tel:+79257447000">+7 925 744-70-00</a><br><a href="mailto:avtomoto-svao@mail.ru">avtomoto-svao@mail.ru</a></p></details>
+<details><summary>Структура и органы управления</summary><p>Учредитель и генеральный директор ООО «Молния» — Агарагимов Тамирлан Абдулфатахович. Он также руководит учебным центром.</p><p>Учебный центр находится на втором этаже по адресу Москва, ул. Мусоргского, д. 1Б, кабинет № 10. Запись на приём по телефону <a href="tel:+79257447000">+7 925 744-70-00</a>.</p></details>
+<details id="documents"><summary>Документы</summary><div class="files">
+<a href="docs/school.pdf" target="_blank" rel="noopener"><span>Основные сведения об организации</span><small>PDF</small></a>
+<a href="docs/charter.pdf" target="_blank" rel="noopener"><span>Устав ООО «Молния» от 07.03.2023</span><small>PDF</small></a>
+<a href="docs/student-rules.pdf" target="_blank" rel="noopener"><span>Правила внутреннего распорядка для обучающихся</span><small>PDF</small></a>
+<a href="docs/work-rules.pdf" target="_blank" rel="noopener"><span>Правила внутреннего трудового распорядка</span><small>PDF</small></a>
+<a href="docs/admission.pdf" target="_blank" rel="noopener"><span>Правила приёма в автошколу</span><small>PDF</small></a>
+<a href="docs/license.pdf" target="_blank" rel="noopener"><span>Выписка из реестра лицензий от 27.10.2025</span><small>PDF</small></a>
+<a href="docs/traffic-police.jpg" target="_blank" rel="noopener"><span>Заключение ГАИ от 07.11.2025 до 06.11.2030</span><small>JPG</small></a>
+<a href="docs/course-a.pdf" target="_blank" rel="noopener"><span>Программа подготовки водителей категории А с 01.03.2026</span><small>PDF</small></a>
+<a href="docs/course-b.pdf" target="_blank" rel="noopener"><span>Программа подготовки водителей категории В с 01.03.2026</span><small>PDF</small></a>
+</div></details>
 <details><summary>Образование</summary><p>Категория А — мотоцикл. Категория В — легковой автомобиль с механической или автоматической коробкой передач.</p><p><a href="#schedule">Расписание занятий</a></p></details>
 <details><summary>Платные образовательные услуги</summary><p><a href="#tariffs">Стоимость обучения по категориям и объёму практики</a></p></details>
 </section></main>
