@@ -38,7 +38,7 @@ figure.show .shot img[aria-hidden="true"]{opacity:0}
 <p id="intro">Учитесь водить на механике или автомате. Выбирайте время занятий и район для практики в Москве.</p>
 <div class="actions"><button id="pick">Выбрать курс <svg class="arrow" viewBox="0 0 24 24"><path d="M3 12H21M14 5L21 12L14 19"/></svg></button><strong id="from">от 29 500 ₽</strong></div>
 <a class="loc" href="#contacts">м. Отрадное · 12 минут пешком</a></div>
-<aside class="program"><span>Категория А</span><strong>2 месяца</strong><div>Теория <b>Онлайн</b></div><div>Вождение <b>9 занятий</b></div><div>Одно занятие <b>90 минут</b></div></aside><figure class="show"><div class="shot"><img id="photo" src="5.webp" alt="Kia Soul"><img src="33.webp" alt="Škoda Rapid" aria-hidden="true"><img src="ceed.jpg" alt="Kia Ceed" aria-hidden="true"></div><a class="tag" href="#fleet">Наш автопарк</a><figcaption><strong id="counter">01 / 03</strong><button class="round" id="fleetPlay" aria-label="Остановить показ"><svg viewBox="0 0 24 24" aria-hidden="true"><path stroke-width="3" d="M8 5V19M16 5V19"/></svg></button><button class="round" onclick="slide(-1)" aria-label="Предыдущий кадр"><svg viewBox="0 0 24 24"><path d="M15 5L8 12L15 19"/></svg></button><button class="round" onclick="slide(1)" aria-label="Следующий кадр"><svg viewBox="0 0 24 24"><path d="M9 5L16 12L9 19"/></svg></button></figcaption></figure></div>
+<aside class="program"><span>Категория А</span><strong>2 месяца</strong><div>Теория <b>Онлайн</b></div><div>Вождение <b>9 занятий</b></div><div>Одно занятие <b>90 минут</b></div></aside><figure class="show"><div class="shot"><img id="photo" src="5.webp" alt="Kia Soul"><img src="33.webp" alt="Škoda Rapid" aria-hidden="true"><img src="ceed.jpg" alt="Kia Ceed" aria-hidden="true"></div><a class="tag" href="#fleet">Наш автопарк</a><figcaption><strong id="counter">01 / 03</strong><button class="round" onclick="slide(-1)" aria-label="Предыдущий кадр"><svg viewBox="0 0 24 24"><path d="M15 5L8 12L15 19"/></svg></button><button class="round" onclick="slide(1)" aria-label="Следующий кадр"><svg viewBox="0 0 24 24"><path d="M9 5L16 12L9 19"/></svg></button></figcaption></figure></div>
 <div class="wrap track"><span>Районы вождения</span><span>Отрадное</span><span>Бибирево</span><span>Алтуфьево</span><span>Владыкино</span><span>Бабушкинская</span><span>Медведково</span><span>Бескудниково</span><span>Лианозово</span></div>
 <section id="prices"><div class="wrap"><div class="row"><h2>Стоимость обучения</h2><a href="#tariffs">Все тарифы школы <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19L19 5M6 5H19V18"/></svg></a></div><div class="grid" id="cards"></div><details id="tariffs"><summary>Все тарифы и дополнительные занятия</summary><div id="rateList"></div><p>Онлайн-курс с отдельной оплатой практики — 15 000 ₽. Вождение на механике или автомате — 3 000 ₽ за 60 минут в рамках этого курса.</p><p>Дополнительное занятие — 3 000 ₽ за два академических часа. Комплект из трёх учебников — 1 000 ₽.</p></details></div></section>
 <section class="wrap" id="fleet"><h2>Учебные автомобили</h2><p>На этих машинах ученики автошколы выезжают на площадку и в город.</p><div class="album"><button class="tile " onclick="viewMedia(31,0)"><img loading="lazy" src="31.webp" alt=""><span>Kia Soul</span></button><button class="tile " onclick="viewMedia(33,0)"><img loading="lazy" src="33.webp" alt=""><span>Škoda Rapid</span></button><button class="tile " onclick="viewMedia(2,0)"><img loading="lazy" src="ceed.jpg" alt=""><span>Kia Ceed</span></button></div></section>
@@ -76,13 +76,12 @@ figure.show .shot img[aria-hidden="true"]{opacity:0}
 let frameIndex=0,selected=0;
 const box=document.querySelector('.shot');
 const frames=box.querySelectorAll('img');
-const playButton=document.getElementById('fleetPlay');
-let paused=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let fleetTimer, inView=false, touchStart=null;
 function scheduleSlide(){
  clearTimeout(fleetTimer);
- if(inView && !paused && !document.hidden && !touchStart)
-  fleetTimer=setTimeout(()=>slide(1),8000);
+ if(inView && !reduceMotion && !document.hidden && !touchStart)
+  fleetTimer=setTimeout(()=>slide(1),5000);
 }
 function slide(n){
  frameIndex=(frameIndex+n+frames.length)%frames.length;
@@ -90,13 +89,6 @@ function slide(n){
  document.getElementById('counter').textContent='0'+(frameIndex+1)+' / 03';
  scheduleSlide();
 }
-function updatePlay(){
- playButton.setAttribute('aria-label',paused?'Запустить показ':'Остановить показ');
- playButton.querySelector('path').setAttribute('d',paused?'M7 5L18 12L7 19Z':'M8 5V19M16 5V19');
- scheduleSlide();
-}
-playButton.onclick=()=>{paused=!paused;updatePlay()};
-updatePlay();
 new IntersectionObserver(([entry])=>{
  inView=entry.isIntersecting && entry.intersectionRatio>=.25;
  scheduleSlide();
