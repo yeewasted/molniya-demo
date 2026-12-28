@@ -19,6 +19,13 @@ footer .rating{display:flex;width:fit-content;max-width:100%;margin:16px 0 6px;g
 #sveden .files a{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;color:var(--ink);background:#fff;border:1px solid #e6e5df;border-radius:12px;font-size:16px;line-height:1.4;text-decoration:none;overflow-wrap:anywhere}
 #sveden .files a:hover,#sveden .files a:focus-visible{border-color:var(--y);background:#fffbe6}
 #sveden .files small{background:var(--y);padding:4px 8px;border-radius:7px;font-size:12px;font-weight:700;flex:none}
+#backTop:not([hidden]){display:grid;place-items:center;animation:topEnter .2s ease-out}
+#backTop{transition:background .18s,color .18s;box-shadow:0 4px 16px #16171938}
+@keyframes topEnter{from{opacity:0;transform:translateY(6px)}}
+@media(hover:hover){#backTop:hover{background:var(--y);color:var(--ink)}}
+#backTop:active{transform:scale(.94)}
+#backTop:focus-visible{outline:3px solid var(--y);outline-offset:3px}
+@media(max-width:800px){body #backTop{width:46px;height:46px;right:max(14px,env(safe-area-inset-right));bottom:calc(18px + env(safe-area-inset-bottom))}}
 </style><link rel="stylesheet" href="style.css">
 <header class="wrap"><a class="logo" href="#"><svg viewBox="0 0 48 52"><path d="M22 1H47L27 20H44L4 51L18 28H1Z"/></svg>МОЛНИЯ</a><nav id="nav"><a href="#prices">Цены</a><a href="#school">О школе</a><a href="#fleet">Автопарк</a><a href="#practice">Практика</a><a href="#schedule">Расписание</a><a href="#test">Тест ПДД</a><a href="#reviews">Отзывы</a><a href="#contacts">Контакты</a></nav><div class="row"><a class="phone" href="tel:+79257447000">+7 925 744-70-00</a><button onclick="enrol()">Записаться</button></div><button id="menu" aria-controls="nav" aria-expanded="false" aria-label="Меню">☰</button></header>
 <main><div class="wrap cover">
@@ -165,4 +172,18 @@ function mountReviews(root, approvedReviews){
 }
 // Pass only the public review projection from the server. Moderation must remain server-side.
 mountReviews(document.getElementById('reviewPages'),[]);
+const toTopButton = document.getElementById('backTop');
+function syncToTop() {
+ const section = document.getElementById(document.body.classList.contains('moto') ? 'schedule' : 'fleet');
+ toTopButton.hidden = window.scrollY < 1 || section.getBoundingClientRect().top > window.innerHeight * .7;
+}
+window.addEventListener('scroll', syncToTop, {passive:true});
+window.addEventListener('resize', syncToTop);
+window.addEventListener('pageshow', syncToTop);
+new ResizeObserver(syncToTop).observe(document.querySelector('main'));
+toTopButton.addEventListener('click', () => {
+ document.querySelector('header .logo').focus({preventScroll:true});
+ window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+});
+syncToTop();
 </script></html>
